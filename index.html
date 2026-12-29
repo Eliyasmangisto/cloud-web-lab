@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew &amp; Byte Cafe</title>
+  <style>
+    :root { --bg: #12100e; --card: #1d1916; --text: #f5efe6; --accent: #d99b52; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+    header { padding: 32px 20px; text-align: center; border-bottom: 1px solid #2e2722; }
+    main { max-width: 820px; margin: 28px auto; padding: 0 20px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    section { background: var(--card); padding: 20px; border-radius: 10px; }
+    button { background: var(--accent); color: #12100e; border: 0; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    #msg { margin-top: 10px; color: var(--accent); min-height: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Brew &amp; Byte Cafe</h1>
+    <p>Fresh pour-over coffee and quiet study tables.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Morning Specials</h2>
+      <p>Ethiopian V60, oat cortado, and warm cardamom buns baked daily.</p>
+      <button id="orderBtn" type="button">Preview Special</button>
+      <p id="msg"></p>
+    </section>
+    <section>
+      <h2>Workspace Perks</h2>
+      <p>Power outlets at every booth and a calm afternoon playlist.</p>
+    </section>
+  </main>
+  <script>
+    document.getElementById("orderBtn").addEventListener("click", function () {
+      document.getElementById("msg").textContent = "Today's pick: Ethiopian V60 + Oat Cortado.";
+    });
+  </script>
+</body>
+</html>
