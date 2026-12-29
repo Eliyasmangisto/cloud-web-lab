@@ -1,41 +1,508 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brew &amp; Byte Cafe</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מורשת ביתא ישראל | שורשים, תרבות ושמירת המסורת</title>
   <style>
-    :root { --bg: #12100e; --card: #1d1916; --text: #f5efe6; --accent: #d99b52; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
-    header { padding: 32px 20px; text-align: center; border-bottom: 1px solid #2e2722; }
-    main { max-width: 820px; margin: 28px auto; padding: 0 20px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    section { background: var(--card); padding: 20px; border-radius: 10px; }
-    button { background: var(--accent); color: #12100e; border: 0; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    #msg { margin-top: 10px; color: var(--accent); min-height: 20px; }
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --text: #221c17;
+      --muted: #66584c;
+      --primary: #8c2d19;
+      --accent: #c88a2b;
+      --green: #215a36;
+      --border: #e5d8c8;
+      --shadow: 0 10px 28px rgba(34, 28, 23, 0.08);
+    }
+
+    body.dark {
+      --bg: #15120f;
+      --surface: #1f1a16;
+      --text: #f3ece2;
+      --muted: #b9aa99;
+      --primary: #d96b4f;
+      --accent: #e0a642;
+      --green: #4aa36c;
+      --border: #332b24;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .stripe {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--green) 0 40px,
+        var(--accent) 40px 80px,
+        var(--primary) 80px 120px
+      );
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 72px 20px 56px;
+      background: linear-gradient(180deg, rgba(140, 45, 25, 0.08), transparent);
+    }
+
+    header.hero .badge {
+      display: inline-block;
+      background: rgba(200, 138, 43, 0.16);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--primary);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    header.hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    section {
+      margin-bottom: 56px;
+    }
+
+    h2.section-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: var(--text);
+      border-right: 4px solid var(--accent);
+      padding-right: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .tab-panel h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.35rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      color: var(--green);
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: right;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .opt-btn.correct {
+      background: rgba(33, 90, 54, 0.18);
+      border-color: var(--green);
+    }
+
+    .opt-btn.wrong {
+      background: rgba(140, 45, 25, 0.18);
+      border-color: var(--primary);
+    }
+
+    .quiz-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .next-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+      background: var(--surface);
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1 Brew &amp; Byte Cafe v2_Eliyahu_the_king</h1>
-    <p>Fresh pour-over coffee and quiet study tables.</p>
+  <div class="stripe"></div>
+
+  <nav>
+    <div class="logo">מורשת ביתא ישראל</div>
+    <div class="nav-links">
+      <a href="#culture">תרבות</a>
+      <a href="#tradition">שמירת המסורת</a>
+      <a href="#quiz">חידון</a>
+      <button class="theme-btn" id="themeToggle">מצב כהה</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">שורשים • זהות • המשכיות</div>
+    <h1>תרבות ביתא ישראל וחשיבות שמירת המסורת</h1>
+    <p>
+      אלפי שנות אמונה, קהילה, כבוד הדדי וגעגוע לירושלים. הכירו את התרבות העשירה של יהדות אתיופיה ואת הערך שבהעברת המסורת מדור לדור בארץ ישראל.
+    </p>
+    <a href="#culture" class="cta">גלו את המורשת</a>
   </header>
-  <main>
-    <section>
-      <h2>Morning Specials</h2>
-      <p>Ethiopian V60, oat cortado, and warm cardamom buns baked daily.</p>
-      <button id="orderBtn" type="button">Preview Special</button>
-      <p id="msg"></p>
+
+  <main class="container">
+    <section id="culture">
+      <h2 class="section-title">תחומי התרבות והמורשת</h2>
+      <p class="section-subtitle">בחרו קטגוריה כדי לקרוא על המסורות המרכזיות של הקהילה.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="buna">טקס הבונה</button>
+        <button class="tab-btn" data-tab="food">קולינריה</button>
+        <button class="tab-btn" data-tab="sigd">חג הסיגד</button>
+        <button class="tab-btn" data-tab="music">מוזיקה ומחול</button>
+      </div>
+
+      <div class="tab-panel active" id="buna">
+        <h3>טקס הבונה — זמן של קהילה והקשבה</h3>
+        <p>
+          טקס הקפה המסורתי (הבּוּנה) הוא הרבה מעבר להכנת משקה. הוא סמל של הכנסת אורחים, שיחה רגועה וכבוד למבוגרים. פולי הקפה נקלים במקום על מחבת, נכתשים ומוגשים בשלושה סבבים: אַבּוֹל, טוֹנָה וּבָּרָכָּה — כל סבב מלווה בברכות, סיפורים וחיזוק הקשר המשפחתי.
+        </p>
+      </div>
+
+      <div class="tab-panel" id="food">
+        <h3>קולינריה מסורתית — אינג'רה ודאבו</h3>
+        <p>
+          המטבח של ביתא ישראל מבוסס על שיתוף ואירוח. ה<strong>אינג'רה</strong>, העשויה מקמח טף עשיר ובריא, מוגשת במרכז השולחן עם תבשילי ווט (עדשים, חומוס או בשר) ונאכלת יחד מאותה צלחת (גוּרְשָׁה — האכלת האחר כסמל לאהבה וכבוד). לצדה נאפה ה<strong>דאבו</strong> — לחם חגיגי לכבוד שבת וחג.
+        </p>
+      </div>
+
+      <div class="tab-panel" id="sigd">
+        <h3>חג הסיגד — חידוש הברית והגעגוע לירושלים</h3>
+        <p>
+          חג הסיגד מצוין חמישים יום לאחר יום הכיפורים (כ"ט בחשוון). באתיופיה נהגה הקהילה לעלות להר גבוה בהנהגת הקייסים, לצום, להתפלל ולבקש לשוב לירושלים. כיום החג מצוין בישראל כחג רשמי ומהווה גשר מחבר בין הדור המבוגר לדור הצעיר וביטוי של אחדות וערבות הדדית.
+        </p>
+      </div>
+
+      <div class="tab-panel" id="music">
+        <h3>מוזיקה, מחול ורקמה</h3>
+        <p>
+          המוזיקה המסורתית מלווה כל שמחה וטקס, עם כלי נגינה ייחודיים כמו הקֶבֶרוֹ (תוף) והמַאסִינְקוֹ. ריקוד ה<strong>אֶסְקִיסְטָה</strong> (הנעת הכתפיים בקצב) מבטא שמחה וחיבור לשורשים, והלבוש הלבן המעוצב ברקמה צבעונית (טִיבֶב) מסמל טוהר, חג וגאווה תרבותית.
+        </p>
+      </div>
     </section>
-    <section>
-      <h2>Workspace Perks</h2>
-      <p>Power outlets at every booth and a calm afternoon playlist.</p>
+
+    <section id="tradition">
+      <h2 class="section-title">למה חשוב לשמר את המסורת בארץ?</h2>
+      <p class="section-subtitle">שמירת המורשת אינה רק מבט לעבר, אלא בסיס לעתיד חזק ובריא.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>זהות ושורשים</h3>
+          <p>היכרות עם השפה, המנהגים וסיפור העלייה מחזקת את הביטחון העצמי והגאווה של הדור הצעיר.</p>
+        </div>
+        <div class="card">
+          <h3>חיזוק הקשר הבין-דורי</h3>
+          <p>כשהילדים והנכדים לומדים מהסבים והסבתות על טקס הבונה, שבת וסיגד, נוצר גשר חי של כבוד והקשבה.</p>
+        </div>
+        <div class="card">
+          <h3>העשרת החברה הישראלית</h3>
+          <p>ערכי השמגלו (גישור ופיוס), הכנסת האורחים והאחדות הקהילתית תורמים לחברה כולה בישראל.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2 class="section-title">חידון קצר על המורשת</h2>
+      <p class="section-subtitle">בדקו כמה אתם מכירים את תרבות ביתא ישראל.</p>
+
+      <div class="quiz-box">
+        <div class="quiz-q" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-footer">
+          <div id="quizFeedback"></div>
+          <button class="next-btn" id="nextBtn">לשאלה הבאה</button>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer>
+    נבנה כפרויקט ענן ו-Web | מורשת ביתא ישראל — מדור לדור
+  </footer>
+
   <script>
-    document.getElementById("orderBtn").addEventListener("click", function () {
-      document.getElementById("msg").textContent = "Today's pick: Ethiopian V60 + Oat Cortado.";
+    // Dark / Light mode toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggle.textContent = document.body.classList.contains("dark")
+        ? "מצב בהיר"
+        : "מצב כהה";
     });
+
+    // Culture tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        tabPanels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Interactive quiz
+    const questions = [
+      {
+        q: "כמה סבבים יש בטקס הבונה המסורתי?",
+        options: ["סבב אחד", "שלושה סבבים (אבול, טונה וברכה)", "חמישה סבבים"],
+        answer: 1,
+      },
+      {
+        q: "מאיזה דגן בריא מכינים את האינג'רה המסורתית?",
+        options: ["טף", "אורז", "שיבולת שועל"],
+        answer: 0,
+      },
+      {
+        q: "מתי חל חג הסיגד?",
+        options: ["ב' באייר", "כ\"ט בחשוון (50 יום לאחר יום כיפור)", "י\"ט בכסלו"],
+        answer: 1,
+      },
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    const qEl = document.getElementById("quizQuestion");
+    const optsEl = document.getElementById("quizOptions");
+    const feedbackEl = document.getElementById("quizFeedback");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function renderQuestion() {
+      answered = false;
+      const item = questions[current];
+      qEl.textContent = `שאלה ${current + 1} מתוך ${questions.length}: ${item.q}`;
+      optsEl.innerHTML = "";
+      feedbackEl.textContent = "";
+      nextBtn.style.display = "none";
+
+      item.options.forEach((text, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = text;
+        btn.onclick = () => selectAnswer(btn, i);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(btn, index) {
+      if (answered) return;
+      answered = true;
+      const correctIdx = questions[current].answer;
+      const allBtns = optsEl.querySelectorAll(".opt-btn");
+      allBtns[correctIdx].classList.add("correct");
+
+      if (index === correctIdx) {
+        score++;
+        feedbackEl.textContent = "תשובה נכונה! כל הכבוד.";
+      } else {
+        btn.classList.add("wrong");
+        feedbackEl.textContent = "לא נורא, התשובה הנכונה מסומנת בירוק.";
+      }
+
+      if (current < questions.length - 1) {
+        nextBtn.style.display = "inline-block";
+      } else {
+        feedbackEl.textContent += ` סיימתם את החידון! ציון: ${score}/${questions.length}`;
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      current++;
+      renderQuestion();
+    });
+
+    renderQuestion();
   </script>
 </body>
 </html>
