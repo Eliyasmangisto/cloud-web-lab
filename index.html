@@ -243,6 +243,10 @@
       font-size: 1.35rem;
     }
 
+    .tab-panel p + p {
+      margin-top: 12px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -370,6 +374,8 @@
         <button class="tab-btn" data-tab="food">קולינריה</button>
         <button class="tab-btn" data-tab="sigd">חג הסיגד</button>
         <button class="tab-btn" data-tab="music">מוזיקה ומחול</button>
+        <button class="tab-btn" data-tab="dress">תלבושת נשים</button>
+        <button class="tab-btn" data-tab="injera-recipe">מתכון אינג'רה</button>
       </div>
 
       <div class="tab-panel active" id="buna">
@@ -396,145 +402,4 @@
       <div class="tab-panel" id="music">
         <h3>מוזיקה, מחול ורקמה</h3>
         <p>
-          המוזיקה המסורתית מלווה כל שמחה וטקס, עם כלי נגינה ייחודיים כמו הקֶבֶרוֹ (תוף) והמַאסִינְקוֹ. ריקוד ה<strong>אֶסְקִיסְטָה</strong> (הנעת הכתפיים בקצב) מבטא שמחה וחיבור לשורשים, והלבוש הלבן המעוצב ברקמה צבעונית (טִיבֶב) מסמל טוהר, חג וגאווה תרבותית.
-        </p>
-      </div>
-    </section>
-
-    <section id="tradition">
-      <h2 class="section-title">למה חשוב לשמר את המסורת בארץ?</h2>
-      <p class="section-subtitle">שמירת המורשת אינה רק מבט לעבר, אלא בסיס לעתיד חזק ובריא.</p>
-
-      <div class="grid">
-        <div class="card">
-          <h3>זהות ושורשים</h3>
-          <p>היכרות עם השפה, המנהגים וסיפור העלייה מחזקת את הביטחון העצמי והגאווה של הדור הצעיר.</p>
-        </div>
-        <div class="card">
-          <h3>חיזוק הקשר הבין-דורי</h3>
-          <p>כשהילדים והנכדים לומדים מהסבים והסבתות על טקס הבונה, שבת וסיגד, נוצר גשר חי של כבוד והקשבה.</p>
-        </div>
-        <div class="card">
-          <h3>העשרת החברה הישראלית</h3>
-          <p>ערכי השמגלו (גישור ופיוס), הכנסת האורחים והאחדות הקהילתית תורמים לחברה כולה בישראל.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="quiz">
-      <h2 class="section-title">חידון קצר על המורשת</h2>
-      <p class="section-subtitle">בדקו כמה אתם מכירים את תרבות ביתא ישראל.</p>
-
-      <div class="quiz-box">
-        <div class="quiz-q" id="quizQuestion"></div>
-        <div class="quiz-options" id="quizOptions"></div>
-        <div class="quiz-footer">
-          <div id="quizFeedback"></div>
-          <button class="next-btn" id="nextBtn">לשאלה הבאה</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    נבנה כפרויקט ענן ו-Web | מורשת ביתא ישראל — מדור לדור
-  </footer>
-
-  <script>
-    // Dark / Light mode toggle
-    const themeToggle = document.getElementById("themeToggle");
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-      themeToggle.textContent = document.body.classList.contains("dark")
-        ? "מצב בהיר"
-        : "מצב כהה";
-    });
-
-    // Culture tabs
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const tabPanels = document.querySelectorAll(".tab-panel");
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabBtns.forEach((b) => b.classList.remove("active"));
-        tabPanels.forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    // Interactive quiz
-    const questions = [
-      {
-        q: "כמה סבבים יש בטקס הבונה המסורתי?",
-        options: ["סבב אחד", "שלושה סבבים (אבול, טונה וברכה)", "חמישה סבבים"],
-        answer: 1,
-      },
-      {
-        q: "מאיזה דגן בריא מכינים את האינג'רה המסורתית?",
-        options: ["טף", "אורז", "שיבולת שועל"],
-        answer: 0,
-      },
-      {
-        q: "מתי חל חג הסיגד?",
-        options: ["ב' באייר", "כ\"ט בחשוון (50 יום לאחר יום כיפור)", "י\"ט בכסלו"],
-        answer: 1,
-      },
-    ];
-
-    let current = 0;
-    let score = 0;
-    let answered = false;
-
-    const qEl = document.getElementById("quizQuestion");
-    const optsEl = document.getElementById("quizOptions");
-    const feedbackEl = document.getElementById("quizFeedback");
-    const nextBtn = document.getElementById("nextBtn");
-
-    function renderQuestion() {
-      answered = false;
-      const item = questions[current];
-      qEl.textContent = `שאלה ${current + 1} מתוך ${questions.length}: ${item.q}`;
-      optsEl.innerHTML = "";
-      feedbackEl.textContent = "";
-      nextBtn.style.display = "none";
-
-      item.options.forEach((text, i) => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn";
-        btn.textContent = text;
-        btn.onclick = () => selectAnswer(btn, i);
-        optsEl.appendChild(btn);
-      });
-    }
-
-    function selectAnswer(btn, index) {
-      if (answered) return;
-      answered = true;
-      const correctIdx = questions[current].answer;
-      const allBtns = optsEl.querySelectorAll(".opt-btn");
-      allBtns[correctIdx].classList.add("correct");
-
-      if (index === correctIdx) {
-        score++;
-        feedbackEl.textContent = "תשובה נכונה! כל הכבוד.";
-      } else {
-        btn.classList.add("wrong");
-        feedbackEl.textContent = "לא נורא, התשובה הנכונה מסומנת בירוק.";
-      }
-
-      if (current < questions.length - 1) {
-        nextBtn.style.display = "inline-block";
-      } else {
-        feedbackEl.textContent += ` סיימתם את החידון! ציון: ${score}/${questions.length}`;
-      }
-    }
-
-    nextBtn.addEventListener("click", () => {
-      current++;
-      renderQuestion();
-    });
-
-    renderQuestion();
-  </script>
-</body>
-</html>
+          המוזיקה המסורתית מלווה כל שמחה וטקס, עם כלי נגינה ייחודיים כמו הקֶבֶרוֹ (תוף) והמַאסִינְקוֹ. ריקוד ה<strong>אֶסְקִיסְטָה</strong> (הנעת הכתפיים בקצב
